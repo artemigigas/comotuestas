@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF6F0;
+    color: #362922;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  /* Céu de entardecer em Porto Alegre (azul profundo -> rosa entardecer -> dourado suave) com grão de filme */
+  .twilight-sky {
+    background-color: #2C5373;
+    background-image:
+      radial-gradient(at 18% 15%, rgba(36, 72, 102, 0.92) 0px, transparent 58%),
+      radial-gradient(at 82% 22%, rgba(56, 95, 122, 0.78) 0px, transparent 55%),
+      radial-gradient(at 32% 62%, rgba(217, 134, 124, 0.72) 0px, transparent 54%),
+      radial-gradient(at 78% 68%, rgba(235, 160, 128, 0.78) 0px, transparent 52%),
+      linear-gradient(180deg, #254B6B 0%, #4C6B82 36%, #C9857B 68%, #E7B38C 92%, #F3D1AE 100%),
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='filmGrain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23filmGrain)' opacity='0.055'/%3E%3C/svg%3E");
+  }
+
+  /* Papel creme quente com fibra sutil */
+  .warm-paper {
+    background-color: #FAF6F0;
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='paperFiber'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23paperFiber)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  .card-paper-shadow {
+    box-shadow: 0 20px 42px -12px rgba(82, 48, 34, 0.18), 0 4px 12px -2px rgba(82, 48, 34, 0.08);
+  }
+}
